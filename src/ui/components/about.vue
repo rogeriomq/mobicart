@@ -30,7 +30,7 @@ const commitments: TrustCommitment[] = [
     aria-labelledby="about-title"
     class="w-full bg-paper text-paper-ink"
   >
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28 space-y-16 sm:space-y-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-14 sm:py-20 lg:py-28 space-y-12 sm:space-y-16 lg:space-y-20">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         <div class="lg:col-span-5 space-y-6">
           <h2

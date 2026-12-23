@@ -20,9 +20,15 @@
   --color-accent-deep: #0f5fd6;
   --color-gold: #f5a524;
 
-  --text-heading: clamp(1.85rem, 2.8vw, 2.5rem);
-  --text-body: 1.0625rem;
+  --text-heading: clamp(1.6rem, 2.8vw, 2.5rem);
+  --text-body: 1rem;
   --text-sm: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --text-body: 1.0625rem;
+  }
 }
 
 html {

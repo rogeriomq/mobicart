@@ -2,7 +2,7 @@
 
 <template>
   <footer aria-labelledby="contact-title" class="w-full bg-canvas text-ink">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24 space-y-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-14 sm:py-20 lg:py-24 space-y-12 sm:space-y-16">
       <!-- Direct Contact Callout -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         <div class="lg:col-span-6 space-y-5">
@@ -15,10 +15,10 @@
           <p class="text-[length:var(--text-body)] leading-relaxed text-ink-muted max-w-[52ch]">
             Nossa equipe em Gurupi está pronta para tirar dúvidas, atender passageiros e receber novos motoristas parceiros.
           </p>
-          <div class="pt-2">
+          <div class="pt-1 sm:pt-2">
             <a
               href="tel:+5563984041219"
-              class="inline-flex items-center justify-center gap-2.5 rounded-lg bg-accent hover:bg-accent-hover px-7 py-3.5 font-display font-semibold text-[length:var(--text-body)] text-white transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent tabular-nums"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-lg bg-accent hover:bg-accent-hover px-5 sm:px-7 py-3.5 font-display font-semibold text-[length:var(--text-body)] text-white transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent tabular-nums"
             >
               <span>Ligar para +55 (63) 98404-1219</span>
             </a>

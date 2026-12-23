@@ -93,14 +93,14 @@ const currentStage = computed(() => stages[activeRole.value]);
       />
       <div
         aria-hidden="true"
-        class="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/25 to-canvas/45"
+        class="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/75 to-canvas/45 md:via-canvas/25"
       />
 
-      <div class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 pt-32 pb-16 sm:pb-24">
-        <div class="max-w-2xl space-y-6">
+      <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 pt-24 pb-12 sm:pt-32 sm:pb-24">
+        <div class="max-w-2xl space-y-5 sm:space-y-6">
           <h1
             id="hero-title"
-            class="hero-enter font-display font-extrabold text-[clamp(2.6rem,6.2vw,5.15rem)] leading-[0.97] tracking-[-0.038em] text-ink"
+            class="hero-enter font-display font-extrabold text-[clamp(2.15rem,6.2vw,5.15rem)] leading-[1.02] sm:leading-[0.97] tracking-[-0.035em] text-ink"
           >
             Chegue tranquilo a qualquer destino em Gurupi.
           </h1>
@@ -109,10 +109,10 @@ const currentStage = computed(() => stages[activeRole.value]);
           >
             Motoristas verificados, trajeto acompanhado em tempo real e carros prontos para levar você com rapidez e segurança.
           </p>
-          <div class="hero-enter-delay-2 pt-2">
+          <div class="hero-enter-delay-2 pt-1 sm:pt-2">
             <a
               href="#contato"
-              class="inline-flex items-center justify-center gap-2.5 rounded-lg bg-accent hover:bg-accent-hover px-7 py-3.5 font-display font-semibold text-[length:var(--text-body)] text-white transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-lg bg-accent hover:bg-accent-hover px-6 sm:px-7 py-3.5 font-display font-semibold text-[length:var(--text-body)] text-white transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               <span>Falar com a Mobicart</span>
               <svg
@@ -138,7 +138,7 @@ const currentStage = computed(() => stages[activeRole.value]);
     <section
       id="experiencia"
       aria-labelledby="experience-title"
-      class="w-full max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28 space-y-20 sm:space-y-28"
+      class="w-full max-w-6xl mx-auto px-4 sm:px-8 py-14 sm:py-20 lg:py-28 space-y-14 sm:space-y-20 lg:space-y-28"
     >
       <!-- Asymmetric Editorial Split -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
@@ -164,7 +164,7 @@ const currentStage = computed(() => stages[activeRole.value]);
       </div>
 
       <!-- Interactive Audience Toggle & Live Route Stage -->
-      <div class="border-t border-hairline pt-16 sm:pt-20 space-y-12">
+      <div class="border-t border-hairline pt-12 sm:pt-16 lg:pt-20 space-y-10 sm:space-y-12">
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div class="max-w-xl space-y-3">
             <h2 class="font-display font-bold text-[length:var(--text-heading)] leading-[1.12] tracking-[-0.028em] text-ink">
@@ -178,7 +178,7 @@ const currentStage = computed(() => stages[activeRole.value]);
           <div
             role="tablist"
             aria-label="Alternar visão da plataforma"
-            class="inline-flex self-start rounded-xl bg-surface p-1 border border-hairline shrink-0"
+            class="grid grid-cols-2 w-full sm:w-auto sm:inline-flex self-start rounded-xl bg-surface p-1 border border-hairline shrink-0"
           >
             <button
               type="button"
@@ -186,7 +186,7 @@ const currentStage = computed(() => stages[activeRole.value]);
               :aria-selected="activeRole === 'passenger'"
               @click="activeRole = 'passenger'"
               :class="[
-                'px-4 py-2.5 rounded-lg text-[length:var(--text-sm)] font-medium transition-[background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+                'px-3 sm:px-4 py-2.5 rounded-lg text-[length:var(--text-sm)] font-medium text-center transition-[background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
                 activeRole === 'passenger'
                   ? 'bg-accent text-white'
                   : 'text-ink-muted hover:text-ink',
@@ -200,7 +200,7 @@ const currentStage = computed(() => stages[activeRole.value]);
               :aria-selected="activeRole === 'driver'"
               @click="activeRole = 'driver'"
               :class="[
-                'px-4 py-2.5 rounded-lg text-[length:var(--text-sm)] font-medium transition-[background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+                'px-3 sm:px-4 py-2.5 rounded-lg text-[length:var(--text-sm)] font-medium text-center transition-[background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
                 activeRole === 'driver'
                   ? 'bg-accent text-white'
                   : 'text-ink-muted hover:text-ink',
@@ -213,10 +213,10 @@ const currentStage = computed(() => stages[activeRole.value]);
 
         <div
           role="tabpanel"
-          class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
+          class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center"
         >
           <!-- Bespoke Route Trajectory Visual -->
-          <div class="lg:col-span-5 rounded-2xl bg-surface border border-hairline p-6 sm:p-8 space-y-6">
+          <div class="lg:col-span-5 rounded-2xl bg-surface border border-hairline p-5 sm:p-8 space-y-5 sm:space-y-6">
             <svg
               aria-hidden="true"
               viewBox="0 0 360 150"
@@ -260,8 +260,8 @@ const currentStage = computed(() => stages[activeRole.value]);
               />
             </svg>
 
-            <div class="space-y-3 border-t border-hairline pt-5">
-              <div class="flex items-center justify-between gap-4 text-[length:var(--text-sm)]">
+            <div class="space-y-2.5 border-t border-hairline pt-4 sm:pt-5">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 text-[length:var(--text-sm)]">
                 <span class="text-ink-muted">{{ currentStage.routeOrigin }}</span>
                 <span class="font-medium text-gold">{{ currentStage.routeTarget }}</span>
               </div>
