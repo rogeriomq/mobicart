@@ -1,39 +1,69 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-
+import { onMounted, onUnmounted, ref } from 'vue';
 import mobicartLogo from '../../assets/mobicart-without-bg.png';
 
-interface IMenuItem {
-  text: string
-  to: string
+interface MenuItem {
+  text: string;
+  to: string;
 }
 
-const menu = ref<Array<IMenuItem>>([
-  {
-    text: "Início",
-    to: "#"
-  },
-  {
-    text: "Sobre",
-    to: "#sobre"
-  },
-  {
-    text: "Contato",
-    to: "#contato"
-  }
-])
+const menu: MenuItem[] = [
+  { text: 'Início', to: '#inicio' },
+  { text: 'Diferenciais', to: '#diferenciais' },
+  { text: 'Sobre', to: '#sobre' },
+  { text: 'Contato', to: '#contato' },
+];
 
+const isScrolled = ref(false);
+
+function handleScroll() {
+  isScrolled.value = window.scrollY > 24;
+}
+
+onMounted(() => {
+  handleScroll();
+  window.addEventListener('scroll', handleScroll, { passive: true });
+});
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', handleScroll);
+});
 </script>
 
 <template>
-  <header class="w-full flex items-center bg-black gap-3">
-    <div class="">
-      <img class="w-12 animate-pulse skew-y-6" :src="mobicartLogo" />
-    </div>
-    <aside class="flex items-center justify-evenly w-full font-semibold text-amber-400">
-      <a v-for="item of menu" :key="item.to" :href="item.to" class="hover:underline" >
-        {{ item.text }}
+  <header
+    :class="[
+      'fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+      isScrolled
+        ? 'bg-canvas/85 backdrop-blur-md border-hairline'
+        : 'bg-transparent border-transparent',
+    ]"
+  >
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <a
+        href="#inicio"
+        class="flex items-center gap-3 shrink-0 group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent rounded-md"
+      >
+        <img
+          :src="mobicartLogo"
+          alt="Logo Mobicart"
+          class="h-9 w-9 sm:h-10 sm:w-10 object-contain transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+        />
+        <span class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-ink">
+          Mobicart
+        </span>
       </a>
-    </aside>
+
+      <nav aria-label="Navegação principal" class="flex items-center gap-5 sm:gap-8">
+        <a
+          v-for="item in menu"
+          :key="item.to"
+          :href="item.to"
+          class="text-[length:var(--text-sm)] font-medium text-ink-muted hover:text-ink transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent rounded-sm"
+        >
+          {{ item.text }}
+        </a>
+      </nav>
+    </div>
   </header>
 </template>

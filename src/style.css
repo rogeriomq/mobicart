@@ -1,18 +1,49 @@
 @import "tailwindcss";
 
 @theme {
-  --font-lato: "Lato", sans-serif;
-  --container-screen-lg: 64rem;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --color-canvas: #090b10;
+  --color-surface: #11151e;
+  --color-surface-elevated: #171c28;
+  --color-ink: #f4f6fa;
+  --color-ink-muted: #a1acbf;
+  --color-accent: #2589ff;
+  --color-accent-hover: #479dff;
+  --color-amber-warm: #f5a623;
+  --color-hairline: rgba(255, 255, 255, 0.09);
+
+  --text-heading: clamp(1.75rem, 2.5vw, 2.25rem);
+  --text-body: 1.0625rem;
+  --text-sm: 0.875rem;
 }
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
 }
 
 :target {
-  scroll-margin-top: 1em;
+  scroll-margin-top: 5.5rem;
 }
 
-body {
-  @apply font-lato;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
