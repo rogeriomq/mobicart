@@ -3,86 +3,113 @@ import { computed, ref } from 'vue';
 
 type AudienceRole = 'passenger' | 'driver';
 
-interface RoleFeature {
+interface RolePillar {
   title: string;
   description: string;
 }
 
+interface RoleStage {
+  headline: string;
+  summary: string;
+  routeOrigin: string;
+  routeTarget: string;
+  routeNote: string;
+  pillars: RolePillar[];
+}
+
 const activeRole = ref<AudienceRole>('passenger');
 
-const roleContent: Record<AudienceRole, RoleFeature[]> = {
-  passenger: [
-    {
-      title: 'Solicitação rápida e segura',
-      description:
-        'Peça corridas em poucos toques e escolha entre diversas opções de veículos para deslocamentos diários, viagens longas ou grupos.',
-    },
-    {
-      title: 'Acompanhamento em tempo real',
-      description:
-        'Acompanhe a chegada do motorista pelo aplicativo com visibilidade completa do trajeto até o embarque.',
-    },
-    {
-      title: 'Pagamento conveniente',
-      description:
-        'Realize pagamentos de forma prática e segura diretamente pela plataforma, sem atritos ao final da corrida.',
-    },
-  ],
-  driver: [
-    {
-      title: 'Gerenciamento de rotas',
-      description:
-        'Ferramentas dedicadas para organizar trajetos com eficiência e atender passageiros em toda a região de Gurupi.',
-    },
-    {
-      title: 'Histórico de corridas',
-      description:
-        'Acompanhe todas as viagens realizadas em um só lugar para manter o controle da sua operação diária.',
-    },
-    {
-      title: 'Suporte ao cliente e verificação',
-      description:
-        'Processos rigorosos de verificação de motoristas e veículos aliados a suporte contínuo e avaliações de atendimento.',
-    },
-  ],
+const stages: Record<AudienceRole, RoleStage> = {
+  passenger: {
+    headline: 'Conforto imediato para a sua rotina ou viagem.',
+    summary:
+      'Solicite um carro em segundos, escolha a opção ideal para o momento e acompanhe todo o percurso sem incertezas.',
+    routeOrigin: 'Ponto de embarque em Gurupi',
+    routeTarget: 'Chegada tranquila ao seu destino',
+    routeNote: 'Motorista verificado em deslocamento pelo mapa em tempo real',
+    pillars: [
+      {
+        title: 'Veículo certo para cada ocasião',
+        description:
+          'Opções pensadas para compromissos diários pela cidade, viagens mais longas ou deslocamento confortável em grupo.',
+      },
+      {
+        title: 'Visibilidade total do trajeto',
+        description:
+          'Agende quando precisar e acompanhe a aproximação do motorista na tela até o instante do embarque.',
+      },
+      {
+        title: 'Pagamento prático e protegido',
+        description:
+          'Finalize sua corrida com agilidade e segurança diretamente pelo aplicativo, sem complicações.',
+      },
+    ],
+  },
+  driver: {
+    headline: 'Ferramentas claras para dirigir com tranquilidade.',
+    summary:
+      'Uma plataforma construída para valorizar quem está ao volante, com organização de chamadas e suporte próximo.',
+    routeOrigin: 'Chamada confirmada na região',
+    routeTarget: 'Rota otimizada até o passageiro',
+    routeNote: 'Histórico organizado e atendimento dedicado ao motorista parceiro',
+    pillars: [
+      {
+        title: 'Gerenciamento inteligente de rotas',
+        description:
+          'Conduza pelas vias de Gurupi com recursos pensados para tornar cada atendimento mais ágil e produtivo.',
+      },
+      {
+        title: 'Histórico completo na palma da mão',
+        description:
+          'Consulte todas as corridas realizadas com clareza para organizar seu dia a dia com previsibilidade.',
+      },
+      {
+        title: 'Suporte próximo e respeito mútuo',
+        description:
+          'Conte com assistência dedicada e uma rede qualificada por avaliações transparentes.',
+      },
+    ],
+  },
 };
 
-const currentFeatures = computed(() => roleContent[activeRole.value]);
+const currentStage = computed(() => stages[activeRole.value]);
 </script>
 
 <template>
   <div>
-    <!-- Full-bleed Hero -->
+    <!-- Full-bleed Hero bleeding to y = 0 -->
     <section
       aria-labelledby="hero-title"
       class="relative min-h-dvh w-full flex items-end overflow-hidden bg-canvas"
     >
       <img
-        src="/darwin-vegher-IAc1x02D9K0-unsplash.jpg"
-        alt="Passageiro e motorista dentro do veículo ao entardecer"
-        class="absolute inset-0 h-full w-full object-cover object-center"
+        src="/hero-mobicart.jpg"
+        alt="Sedan moderno da Mobicart percorrendo avenida iluminada ao anoitecer"
+        class="absolute inset-0 h-full w-full object-cover object-[70%_center] md:object-center"
       />
       <div
         aria-hidden="true"
-        class="absolute inset-0 bg-gradient-to-b from-canvas/65 via-canvas/45 to-canvas"
+        class="absolute inset-0 bg-gradient-to-r from-canvas/90 via-canvas/55 to-transparent"
       />
       <div
         aria-hidden="true"
-        class="absolute inset-0 bg-gradient-to-r from-canvas/85 via-canvas/40 to-transparent"
+        class="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/25 to-canvas/45"
       />
 
       <div class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 pt-32 pb-16 sm:pb-24">
-        <div class="max-w-4xl space-y-6">
+        <div class="max-w-2xl space-y-6">
           <h1
             id="hero-title"
-            class="font-display font-extrabold text-[clamp(2.5rem,6vw,5rem)] leading-[0.98] tracking-[-0.035em] text-ink"
+            class="hero-enter font-display font-extrabold text-[clamp(2.6rem,6.2vw,5.15rem)] leading-[0.97] tracking-[-0.038em] text-ink"
           >
-            Mobilidade com conforto e segurança em Gurupi.
+            Chegue tranquilo a qualquer destino em Gurupi.
           </h1>
-          <p class="text-[length:var(--text-body)] leading-relaxed text-ink-muted max-w-[54ch]">
-            Conectamos passageiros e motoristas com agilidade, acompanhamento em tempo real e atendimento confiável no Tocantins.
+          <p
+            class="hero-enter-delay-1 text-[length:var(--text-body)] leading-relaxed text-ink-muted max-w-[52ch]"
+          >
+            Motoristas verificados, trajeto acompanhado em tempo real e carros prontos para levar você com rapidez e segurança.
           </p>
-          <div class="pt-2">
+          <div class="hero-enter-delay-2 pt-2">
             <a
               href="#contato"
               class="inline-flex items-center justify-center gap-2.5 rounded-lg bg-accent hover:bg-accent-hover px-7 py-3.5 font-display font-semibold text-[length:var(--text-body)] text-white transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
@@ -107,53 +134,51 @@ const currentFeatures = computed(() => roleContent[activeRole.value]);
       </div>
     </section>
 
-    <!-- Value Pillars & Interactive Platform Showcase -->
+    <!-- Experience & Interactive Platform Stage -->
     <section
-      id="diferenciais"
-      aria-labelledby="pillars-title"
+      id="experiencia"
+      aria-labelledby="experience-title"
       class="w-full max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28 space-y-20 sm:space-y-28"
     >
-      <!-- Feature 1: Asymmetric Photographic Stage -->
+      <!-- Asymmetric Editorial Split -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        <div class="lg:col-span-7 overflow-hidden rounded-2xl border border-hairline bg-surface">
-          <img
-            src="/a-l-moheR9rdRGY-unsplash.jpg"
-            alt="Visão interna do painel do carro em movimento ao entardecer"
-            class="w-full aspect-[16/10] object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02]"
-          />
+        <div class="lg:col-span-5 space-y-5">
+          <h2
+            id="experience-title"
+            class="font-display font-bold text-[length:var(--text-heading)] leading-[1.12] tracking-[-0.028em] text-ink"
+          >
+            Cada viagem pensada para você relaxar do embarque ao destino.
+          </h2>
+          <p class="text-[length:var(--text-body)] leading-relaxed text-ink-muted max-w-[58ch]">
+            Mais do que levar você de um ponto a outro, a Mobicart transforma o deslocamento diário em Gurupi em uma experiência pontual, acolhedora e sem esforço.
+          </p>
         </div>
 
-        <div class="lg:col-span-5 space-y-4">
-          <h2
-            id="pillars-title"
-            class="font-display font-bold text-[length:var(--text-heading)] leading-[1.15] tracking-[-0.025em] text-ink"
-          >
-            Rápido, Confiável e Inovador
-          </h2>
-          <p class="text-[length:var(--text-body)] leading-relaxed text-ink-muted max-w-[60ch]">
-            Entrega a melhor solução de aplicativo de transporte de passageiros. Mais do que apenas transporte, é a facilidade de se deslocar sem esforço de um lugar para o outro.
-          </p>
+        <div class="lg:col-span-7 overflow-hidden rounded-2xl border border-hairline bg-surface">
+          <img
+            src="/cabin-mobicart.jpg"
+            alt="Interior confortável de veículo moderno com rota iluminada no painel"
+            class="w-full aspect-[3/2] object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02]"
+          />
         </div>
       </div>
 
-      <!-- Feature 2: Interactive Role Switcher -->
-      <div class="border-t border-hairline pt-16 sm:pt-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        <div class="lg:col-span-5 space-y-6">
-          <div class="space-y-4">
-            <h2 class="font-display font-bold text-[length:var(--text-heading)] leading-[1.15] tracking-[-0.025em] text-ink">
-              Qualidade em Primeiro Lugar
+      <!-- Interactive Audience Toggle & Live Route Stage -->
+      <div class="border-t border-hairline pt-16 sm:pt-20 space-y-12">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <div class="max-w-xl space-y-3">
+            <h2 class="font-display font-bold text-[length:var(--text-heading)] leading-[1.12] tracking-[-0.028em] text-ink">
+              {{ currentStage.headline }}
             </h2>
-            <p class="text-[length:var(--text-body)] leading-relaxed text-ink-muted max-w-[60ch]">
-              Nós nos esforçamos para transportar passageiros com eficiência e conforto. A
-              <strong class="font-semibold text-amber-warm">Mobicart</strong>
-              está revolucionando as viagens urbanas, unindo verificação rigorosa e atendimento próximo.
+            <p class="text-[length:var(--text-body)] leading-relaxed text-ink-muted">
+              {{ currentStage.summary }}
             </p>
           </div>
 
           <div
             role="tablist"
-            aria-label="Recursos da plataforma por perfil"
-            class="inline-flex rounded-xl bg-surface p-1 border border-hairline"
+            aria-label="Alternar visão da plataforma"
+            class="inline-flex self-start rounded-xl bg-surface p-1 border border-hairline shrink-0"
           >
             <button
               type="button"
@@ -161,13 +186,13 @@ const currentFeatures = computed(() => roleContent[activeRole.value]);
               :aria-selected="activeRole === 'passenger'"
               @click="activeRole = 'passenger'"
               :class="[
-                'px-4 py-2 rounded-lg text-[length:var(--text-sm)] font-medium transition-[background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+                'px-4 py-2.5 rounded-lg text-[length:var(--text-sm)] font-medium transition-[background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
                 activeRole === 'passenger'
                   ? 'bg-accent text-white'
                   : 'text-ink-muted hover:text-ink',
               ]"
             >
-              Para passageiros
+              Para quem viaja
             </button>
             <button
               type="button"
@@ -175,29 +200,91 @@ const currentFeatures = computed(() => roleContent[activeRole.value]);
               :aria-selected="activeRole === 'driver'"
               @click="activeRole = 'driver'"
               :class="[
-                'px-4 py-2 rounded-lg text-[length:var(--text-sm)] font-medium transition-[background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+                'px-4 py-2.5 rounded-lg text-[length:var(--text-sm)] font-medium transition-[background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
                 activeRole === 'driver'
                   ? 'bg-accent text-white'
                   : 'text-ink-muted hover:text-ink',
               ]"
             >
-              Para motoristas
+              Para quem dirige
             </button>
           </div>
         </div>
 
-        <div class="lg:col-span-7 divide-y divide-hairline border-y border-hairline" role="tabpanel">
-          <div
-            v-for="feature in currentFeatures"
-            :key="feature.title"
-            class="py-6 first:pt-2 last:pb-2 space-y-1.5"
-          >
-            <h3 class="font-display font-semibold text-[length:var(--text-body)] text-ink">
-              {{ feature.title }}
-            </h3>
-            <p class="text-[length:var(--text-body)] leading-relaxed text-ink-muted max-w-[62ch]">
-              {{ feature.description }}
-            </p>
+        <div
+          role="tabpanel"
+          class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
+        >
+          <!-- Bespoke Route Trajectory Visual -->
+          <div class="lg:col-span-5 rounded-2xl bg-surface border border-hairline p-6 sm:p-8 space-y-6">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 360 150"
+              class="w-full h-auto"
+              fill="none"
+            >
+              <path
+                d="M28 118 C 110 118, 125 34, 215 34 C 275 34, 295 72, 332 72"
+                stroke="rgba(255,255,255,0.14)"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <path
+                :d="
+                  activeRole === 'passenger'
+                    ? 'M28 118 C 110 118, 125 34, 215 34 C 275 34, 295 72, 332 72'
+                    : 'M28 72 C 95 72, 145 114, 225 114 C 280 114, 300 42, 332 42'
+                "
+                stroke="#1d7afc"
+                stroke-width="3.5"
+                stroke-linecap="round"
+              />
+              <circle
+                :cx="28"
+                :cy="activeRole === 'passenger' ? 118 : 72"
+                r="6"
+                fill="#f4f7fb"
+              />
+              <circle
+                :cx="332"
+                :cy="activeRole === 'passenger' ? 72 : 42"
+                r="7"
+                fill="#f5a524"
+              />
+              <circle
+                :cx="332"
+                :cy="activeRole === 'passenger' ? 72 : 42"
+                r="14"
+                fill="#f5a524"
+                fill-opacity="0.2"
+              />
+            </svg>
+
+            <div class="space-y-3 border-t border-hairline pt-5">
+              <div class="flex items-center justify-between gap-4 text-[length:var(--text-sm)]">
+                <span class="text-ink-muted">{{ currentStage.routeOrigin }}</span>
+                <span class="font-medium text-gold">{{ currentStage.routeTarget }}</span>
+              </div>
+              <p class="text-[length:var(--text-sm)] text-ink-muted leading-relaxed">
+                {{ currentStage.routeNote }}
+              </p>
+            </div>
+          </div>
+
+          <!-- 3 Benefit-Led Pillars -->
+          <div class="lg:col-span-7 divide-y divide-hairline border-y border-hairline">
+            <div
+              v-for="pillar in currentStage.pillars"
+              :key="pillar.title"
+              class="py-6 space-y-1.5"
+            >
+              <h3 class="font-display font-bold text-[length:var(--text-body)] text-ink">
+                {{ pillar.title }}
+              </h3>
+              <p class="text-[length:var(--text-body)] leading-relaxed text-ink-muted max-w-[60ch]">
+                {{ pillar.description }}
+              </p>
+            </div>
           </div>
         </div>
       </div>
